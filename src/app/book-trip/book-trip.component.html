@@ -1,0 +1,128 @@
+<div class="modal" id="button">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><b>Registration For Book Trip</b></h2>
+                <button class="close" data-dismiss="modal">
+                    <span>
+                        &times;
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="bookingObj">
+                    <div class="form-group">
+                        <label for="">First Name:</label>
+                        <input type="text" formControlName="firstName" class="form-control">
+                        <div class="text-danger">
+                           @if(bookingObj.controls["firstName"].touched && bookingObj.controls["firstName"].errors?.["required"]){
+                            <span>This ie required</span>
+                           }@else if(bookingObj.controls["firstName"].touched && bookingObj.controls["firstName"].errors?.["minlength"]){
+                            <span>Min. 3 char required</span>
+                           }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Last Name:</label>
+                        <input type="text" formControlName="lastName" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["lastName"].touched && bookingObj.controls["lastName"].errors?.["required"]){
+                                <span>This is required</span>
+                            }@else if(bookingObj.controls["lastName"].touched && bookingObj.controls["lastName"].errors?.["minlength"]){
+                                <span>Min. 3 char required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Contact No.:</label>
+                        <input type="tel" formControlName="contact" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["contact"].touched && bookingObj.controls["contact"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">E-mail:</label>
+                        <input type="email" formControlName="email" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["email"].touched && bookingObj.controls["email"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Address:</label>
+                        <textarea class="form-control" formControlName="address" ></textarea>
+                        <div class="text-danger">
+                            @if(bookingObj.controls["address"].touched && bookingObj.controls["address"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Source Station</label>
+                        <select  class="form-control">
+                            <option value="">Select Station</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Destination</label>
+                        <input type="text" formControlName="destination" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["destination"].touched && bookingObj.controls["destination"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Date of booking</label>
+                        <input type="date" formControlName="booking" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["booking"].touched && bookingObj.controls["booking"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Date of Journey</label>
+                        <input type="date" formControlName="journey" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["journey"].touched && bookingObj.controls["journey"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Number of Passenger</label>
+                        <input type="number" formControlName="numPassenger" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["numPassenger"].touched && bookingObj.controls["numPassenger"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>                    
+                    </div>
+                    <div class="form-group">
+                        <label for="">Name of Passenger</label>
+                        <input type="text" formControlName="namePassenger" class="form-control">
+                        <div class="text-danger">
+                            @if(bookingObj.controls["namePassenger"].touched && bookingObj.controls["namePassenger"].errors?.["required"]){
+                                <span>This is required</span>
+                            }
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="form-group text-center">
+                        <button class="btn btn-primary" data-dismiss="modal" type="submit" [disabled]="bookingObj.invalid" (click)="onSubmit()">Submit</button>
+                        <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
